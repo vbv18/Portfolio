@@ -40,6 +40,7 @@ interface TerminalModalProps {
 
 const QUICK_PROMPTS = [
   "What are Vaibhav's top projects?",
+  "How does Choreograph AI route requests?",
   "Tell me about his BEL internship.",
   "What is his full technical stack?",
   "What are his achievements and GATE rank?",
@@ -65,6 +66,20 @@ function createInitialWelcome(): MessageItem {
 Type a question below, click a quick prompt, or type \`help\` for terminal commands.`,
     timestamp: getTimestamp(),
   };
+}
+
+/**
+ * Decide which on-screen messages are sent to Gemini as conversation context.
+ *
+ * TODO(human): implement this. Right now it passes through every non-error
+ * user/assistant message, which includes local command turns (e.g. the user
+ * typing `help` or `projects` and the canned reply). Those add noise and cost.
+ * Return only the messages that belong to the real AI conversation.
+ */
+function selectHistoryForModel(messages: MessageItem[]): MessageItem[] {
+  return messages.filter(
+    (m) => (m.role === "user" || m.role === "assistant") && !m.isError,
+  );
 }
 
 export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
@@ -211,7 +226,7 @@ ${profile.tagline}
 - \`clear\` — Reset terminal output history (or \`Ctrl+L\`)
 - \`exit\` — Close this terminal window (or \`Esc\`)
 
-*Tip: You can also ask any free-form natural question (e.g. "How does Forge AI work?" or "Explain the authentication service architecture").*`);
+*Tip: You can also ask any free-form natural question (e.g. "How does Forge AI work?" or "Explain the Choreograph AI architecture").*`);
       return true;
     }
 
@@ -322,10 +337,7 @@ ${profile.tagline}
 
     try {
       // Build conversation history payload (only successful turns, max 6, no error messages)
-      const validHistory = messages
-        .filter(
-          (m) => (m.role === "user" || m.role === "assistant") && !m.isError,
-        )
+      const validHistory = selectHistoryForModel(messages)
         .slice(-6)
         .map((m) => ({
           role: m.role as "user" | "assistant",
@@ -338,7 +350,11 @@ ${profile.tagline}
           ? validHistory.slice(1)
           : validHistory;
 
-      const res = await askTerminalAi(trimmed, sanitizedHistory);
+      const res = await askTerminalAi(
+        trimmed,
+        sanitizedHistory,
+        controller.signal,
+      );
       addAssistantMessage(res.reply);
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") return;
@@ -348,8 +364,11 @@ ${profile.tagline}
           : "An unexpected error occurred. Please try again.";
       addAssistantMessage(`[ERROR]: ${message}`, true);
     } finally {
-      setLoading(false);
-      abortControllerRef.current = null;
+      // Only reset if no newer request (or a clear) has taken over.
+      if (abortControllerRef.current === controller) {
+        setLoading(false);
+        abortControllerRef.current = null;
+      }
     }
   };
 

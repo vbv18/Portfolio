@@ -235,6 +235,10 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
     if (linkMatch && linkMatch[1] && linkMatch[2]) {
       const title = linkMatch[1];
       const url = linkMatch[2];
+      // Model output is untrusted: block javascript:/data: URLs.
+      if (!/^(https?:\/\/|mailto:|\/)/i.test(url.trim())) {
+        return <React.Fragment key={i}>{title}</React.Fragment>;
+      }
       return (
         <a
           key={i}

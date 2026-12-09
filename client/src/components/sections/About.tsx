@@ -5,6 +5,7 @@ import {
   Sparkles,
   Puzzle,
   Radio,
+  Brain,
   type LucideIcon,
 } from "lucide-react";
 import { aboutCards } from "@/data/history";
@@ -19,6 +20,7 @@ const icons: Record<string, LucideIcon> = {
   Sparkles,
   Puzzle,
   Radio,
+  Brain,
 };
 
 export function About() {
@@ -32,7 +34,8 @@ export function About() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {aboutCards.map((card, i) => {
-          const Icon = icons[card.icon];
+          // Fall back so an unmapped icon name can't crash the whole page.
+          const Icon = icons[card.icon] ?? Sparkles;
           return (
             <Reveal key={card.id} delay={i * 0.06}>
               <Card className="h-full hover:border-ink/40 dark:hover:border-accent/50 transition-colors">

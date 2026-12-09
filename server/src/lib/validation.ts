@@ -20,7 +20,13 @@ export const terminalMessageSchema = z.object({
     .array(
       z.object({
         role: z.enum(["user", "model", "assistant"]),
-        content: z.string().trim().min(1).max(2000),
+        // Truncate rather than reject: model replies can exceed 2000 chars, and
+        // a hard limit here would make every later request fail with a 400.
+        content: z
+          .string()
+          .trim()
+          .min(1)
+          .transform((s) => s.slice(0, 2000)),
       }),
     )
     .max(10, "History is limited to the last 10 messages.")

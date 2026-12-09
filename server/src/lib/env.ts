@@ -2,7 +2,7 @@ import "dotenv/config";
 import { z } from "zod";
 
 const envSchema = z.object({
-  PORT: z.string().default("4000"),
+  PORT: z.string().default("3010"),
   CLIENT_ORIGIN: z.string().default("http://localhost:5173"),
   GEMINI_API_KEY: z.string().optional().default(""),
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),

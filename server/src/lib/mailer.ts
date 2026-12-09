@@ -5,10 +5,14 @@ export const transporter = nodemailer.createTransport({
   host: env.SMTP_HOST,
   port: Number(env.SMTP_PORT),
   secure: env.SMTP_SECURE === "true",
-  auth: {
-    user: env.SMTP_USER,
-    pass: env.SMTP_PASS,
-  },
+  // Don't attempt AUTH with blank credentials (fails every send).
+  ...(env.SMTP_USER
+    ? { auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } }
+    : {}),
+  // Fail fast so a dead SMTP host can't hang the contact form for minutes.
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 15_000,
 });
 
 export interface ContactPayload {
@@ -22,8 +26,9 @@ export async function sendContactEmail(payload: ContactPayload) {
   const { name, email, subject, message } = payload;
 
   await transporter.sendMail({
-    from: `"Portfolio Contact Form" <${env.CONTACT_FROM_EMAIL}>`,
-    to: env.CONTACT_TO_EMAIL,
+    // .env.example leaves these blank, and a blank value bypasses zod defaults.
+    from: `"Portfolio Contact Form" <${env.CONTACT_FROM_EMAIL || env.SMTP_USER}>`,
+    to: env.CONTACT_TO_EMAIL || env.SMTP_USER,
     replyTo: email,
     subject: `[Portfolio] ${subject}`,
     text: `From: ${name} <${email}>\n\n${message}`,

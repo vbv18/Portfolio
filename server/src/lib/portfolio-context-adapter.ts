@@ -192,14 +192,16 @@ ${points}`;
     sections.push(`## CERTIFICATIONS\n${certLines}`);
   }
 
-  // Public Links
+  // Public Links (derived from project data so they can't drift)
+  const projectLinks = projects.flatMap((p) => [
+    ...(p.liveUrl ? [`- **${p.title} Live App**: ${p.liveUrl}`] : []),
+    ...(p.githubUrl ? [`- **${p.title} Source Code**: ${p.githubUrl}`] : []),
+  ]);
   sections.push(`## VERIFIED PUBLIC LINKS
 - **Personal Portfolio**: https://portfolio-vbv18.vercel.app
 - **GitHub Profile**: ${profile.github}
 - **LinkedIn Profile**: ${profile.linkedin}
-- **Forge AI Live App**: https://forge-vbv18.vercel.app/
-- **Forge AI Source Code**: https://github.com/vbv18/Forge
-- **Auth Service Source Code**: https://github.com/vbv18/auth-template-ts`);
+${projectLinks.join("\n")}`);
 
   cachedContext = sections.join("\n\n");
   return cachedContext;

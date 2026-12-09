@@ -12,7 +12,7 @@ export const experience: ExperienceItem[] = [
     role: "Internship Trainee",
     org: "Bharat Electronics Limited (BEL)",
     location: "Ghaziabad",
-    period: "Jun '25",
+    period: "May '26 - Jun '26",
     points: [
       "Decoded ASTERIX CAT048 radar surveillance packets using Wireshark and ASTERIX Inspector, cross-referencing internal protocol documentation and a C-based bitstream parser.",
       "Studied real-time data flow and structured packet formats used in aviation surveillance systems.",
@@ -25,7 +25,7 @@ export const education: EducationItem[] = [
     id: "btech",
     degree: "B.Tech, Electronics & Communication Engineering",
     institute: "The LNM Institute of Information Technology, Jaipur",
-    score: "7.81 CGPA",
+    score: "7.82 CGPA",
     period: "Aug 2023 – Present",
   },
   {
@@ -46,6 +46,13 @@ export const education: EducationItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    id: "full-stack",
+    title: "Full stack Generative & Agentic AI",
+    issuer: "Udemy",
+    date: "Dec '26",
+    href: "https://drive.google.com/file/d/1BB2mX9qVjWf1L_sW1-XrMwnpeRre3BlD/view?usp=drive_link",
+  },
+  {
     id: "tcs-ion",
     title: "Career Edge - Young Professional, Certificate of Achievement",
     issuer: "TCS iON",
@@ -63,17 +70,20 @@ export const certifications: CertificationItem[] = [
 
 export const achievements: AchievementItem[] = [
   {
+    id: "senator",
+    title: "Leadership: Elected Student Senator for the academic year 2026–27.",
+  },
+  {
     id: "gate",
     title: "AIR 2217 in GATE 2026, Electronics & Communication",
   },
   {
     id: "odoo-hackathon",
-    title: "Odoo Hackathon Finalists - Ranked 150 out of 20,000 teams.",
-    detail: "To be held on 5-6 September",
+    title: "Odoo Hackathon '26 Finalists",
   },
   {
     id: "lnmiit-rank",
-    title: "Top 7% of students at LNMIIT",
+    title: "Top 15% of students at LNMIIT",
     detail: "By academic performance",
   },
   {
@@ -98,42 +108,28 @@ export const aboutCards: AboutCard[] = [
     id: "education",
     title: "Education",
     description:
-      "B.Tech in Electronics & Communication Engineering at LNMIIT Jaipur, 7.81 CGPA.",
+      "B.Tech in Electronics & Communication Engineering from LNMIIT Jaipur, with a 7.82 CGPA and strong foundations in engineering and computing.",
     icon: "GraduationCap",
   },
   {
     id: "focus",
-    title: "Current Focus",
+    title: "AI Engineering",
     description:
-      "Shipping AI-integrated full-stack products — from streaming LLM APIs to production auth systems.",
+      "Building intelligent AI-powered applications by combining LLMs, backend engineering, and modern full-stack technologies.",
     icon: "Target",
   },
   {
     id: "backend",
-    title: "Backend Development",
+    title: "Backend & Systems",
     description:
-      "Type-safe REST APIs, JWT auth, session security, and relational + document databases.",
+      "Developing scalable backend systems with type-safe APIs, authentication, session management, and relational and NoSQL databases.",
     icon: "Server",
-  },
-  {
-    id: "ai-engineering",
-    title: "AI Engineering",
-    description:
-      "Integrating LLMs like Gemini into real products: streaming generation, prompting, structured output.",
-    icon: "Sparkles",
   },
   {
     id: "problem-solving",
     title: "Problem Solving",
     description:
-      "Strong CS fundamentals — DSA, OOP, DBMS, OS, Computer Networks — applied to real systems.",
+      "Strong CS fundamentals in DSA, OOP, DBMS, OS, and Computer Networks, with an engineering mindset for solving complex problems.",
     icon: "Puzzle",
-  },
-  {
-    id: "interests",
-    title: "Interests",
-    description:
-      "Electronics-rooted engineer exploring where signal processing, systems, and AI intersect.",
-    icon: "Radio",
   },
 ];

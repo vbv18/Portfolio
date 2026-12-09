@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Vaibhav Garg",
-    "role": "AI Full-Stack Developer",
+    "role": "AI Engineer",
     "location": "Jaipur, India",
     "email": "23uec638@lnmiit.ac.in",
     "linkedin": "https://linkedin.com/in/vbvgarg",
@@ -10,10 +10,42 @@
     "githubLabel": "github.com/vbv18",
     "institute": "The LNM Institute of Information Technology, Jaipur",
     "degree": "B.Tech, Electronics & Communication Engineering",
-    "tagline": "I build production-ready applications end to end — from typed backends and auth systems to AI-integrated product experiences.",
+    "tagline": "Engineering intelligence into ideas — building AI that thinks, systems that scale, and products that matter.",
     "status": "Open to Software Engineering & AI Engineering roles"
   },
   "projects": [
+    {
+      "id": "choreograph-ai",
+      "title": "Choreograph AI",
+      "tagline": "Multi-agent AI assistant: one chat box, eight specialists",
+      "duration": "Oct '26",
+      "tech": [
+        "React",
+        "Redux Toolkit",
+        "Node.js",
+        "Express",
+        "LangGraph",
+        "MongoDB",
+        "Redis",
+        "Qdrant",
+        "Firebase Auth",
+        "Razorpay",
+        "Docker",
+        "AWS ECS Fargate",
+        "S3",
+        "CloudFront",
+        "GitHub Actions"
+      ],
+      "overview": "A full-stack AI assistant where a LangGraph router sends each plain-English request to one of eight specialist agents (chat, coding, web search, PDF, PPT, image, PDF Q&A, vision). Built as an API gateway plus four backend services, with Google sign-in, saved conversations, a credit system and Razorpay payments.",
+      "highlights": [
+        "Designed a LangGraph router and eight agents; uploads are routed by simple rules and only plain-text requests call a model to choose the agent, and chat, coding and document agents fall back to a second AI provider on failure.",
+        "Generates real PDF and PowerPoint files by having models return structured JSON that code turns into the document, stored in private S3 with temporary download links; PDF Q&A uses Qdrant vector search with one collection per conversation.",
+        "Built credit and payment safety into the data layer: balance check and deduction in a single MongoDB operation, payments that can only move from unpaid to paid once, and HMAC-SHA256 signed service-to-service calls that expire after 10 seconds.",
+        "Deployed five Docker services to AWS ECS Fargate (ECR, ALB, ElastiCache Redis) with the React app on S3 + CloudFront, released by a GitHub Actions pipeline on every push to main."
+      ],
+      "impact": "Turns one chat message into the right output, whether an answer, a code file, a PDF or a slide deck, with per-agent credit billing and Redis-backed sessions that end on sign-out.",
+      "githubUrl": "https://github.com/vbv18/choreograph-ai"
+    },
     {
       "id": "forge-ai",
       "title": "Forge AI",
@@ -43,26 +75,28 @@
       "liveUrl": "https://forge-vbv18.vercel.app/"
     },
     {
-      "id": "auth-system",
-      "title": "Production Authentication Service",
-      "tagline": "Production-grade JWT auth backend",
-      "duration": "May '26",
+      "id": "banking-ledger",
+      "title": "Core Banking Ledger Service",
+      "tagline": "Double-entry ledger and transaction processing API",
+      "duration": "Sep '26",
       "tech": [
         "Node.js",
         "Express.js",
-        "TypeScript",
         "MongoDB",
+        "Mongoose",
         "JWT",
-        "Zod"
+        "bcrypt",
+        "Nodemailer"
       ],
-      "overview": "A modular, feature-based authentication backend with reusable middleware, centralized error handling, and type-safe request validation using Zod.",
+      "overview": "A REST API for money transfers built on double-entry bookkeeping: every transfer is a matched pair of immutable debit and credit ledger entries, and account balances are derived from the ledger rather than stored as editable counters.",
       "highlights": [
-        "Implemented full auth workflows — register, login, refresh, logout, logout-all — using JWT access tokens, rotating refresh tokens, HTTP-only cookies, and hashed token storage.",
-        "Secured REST endpoints with layered middleware and centralized error handling.",
-        "Hardened sessions with refresh token rotation, replay attack detection, concurrent session limits, and MongoDB TTL indexes."
+        "Executed transfers inside MongoDB multi-document transactions so the transaction record, debit entry and credit entry commit together or roll back together.",
+        "Added client-supplied idempotency keys so retried requests do not create duplicate payments, and made the ledger append-only with Mongoose hooks that block update and delete operations.",
+        "Built JWT authentication with a MongoDB TTL token blacklist for logout, role-based access for system-level funding, and Nodemailer OAuth2 transaction emails.",
+        "Documented a self-audit of the codebase, including ownership checks, concurrency locking and input validation as planned hardening."
       ],
-      "impact": "Supports single-device and multi-device logout with replay-attack-resistant session rotation.",
-      "githubUrl": "https://github.com/vbv18/auth-template-ts"
+      "impact": "Keeps an auditable, append-only record of every transfer, with balances that can always be reconstructed from the ledger.",
+      "githubUrl": "https://github.com/vbv18/Banking-System"
     }
   ],
   "skills": [
@@ -86,6 +120,7 @@
       "items": [
         "React.js",
         "Next.js",
+        "Redux Toolkit",
         "Tailwind CSS"
       ]
     },
@@ -97,7 +132,9 @@
         "Node.js",
         "Express.js",
         "REST APIs",
-        "JWT Authentication"
+        "JWT Authentication",
+        "ACID Transactions",
+        "Idempotent APIs"
       ]
     },
     {
@@ -107,6 +144,8 @@
       "items": [
         "PostgreSQL",
         "MongoDB",
+        "Redis",
+        "Qdrant",
         "Supabase",
         "Prisma",
         "Mongoose"
@@ -117,9 +156,10 @@
       "eyebrow": "05",
       "title": "AI / LLMs",
       "items": [
-        "Vercel AI SDK",
-        "Gemini API",
-        "LLM Integration",
+        "AI SDK",
+        "LangChain",
+        "LangGraph",
+        "RAG",
         "Prompt Engineering"
       ]
     },
@@ -128,10 +168,13 @@
       "eyebrow": "06",
       "title": "Developer Tools",
       "items": [
-        "Git",
-        "GitHub",
+        "Git/GitHub",
+        "GitHub Actions",
+        "Docker",
+        "AWS (ECS, S3, CloudFront)",
         "Postman",
-        "Clerk",
+        "Firebase Auth",
+        "Razorpay",
         "Arcjet",
         "Turborepo",
         "Zod"
@@ -156,7 +199,7 @@
       "role": "Internship Trainee",
       "org": "Bharat Electronics Limited (BEL)",
       "location": "Ghaziabad",
-      "period": "Jun '25",
+      "period": "May '26 - Jun '26",
       "points": [
         "Decoded ASTERIX CAT048 radar surveillance packets using Wireshark and ASTERIX Inspector, cross-referencing internal protocol documentation and a C-based bitstream parser.",
         "Studied real-time data flow and structured packet formats used in aviation surveillance systems."
@@ -168,7 +211,7 @@
       "id": "btech",
       "degree": "B.Tech, Electronics & Communication Engineering",
       "institute": "The LNM Institute of Information Technology, Jaipur",
-      "score": "7.81 CGPA",
+      "score": "7.82 CGPA",
       "period": "Aug 2023 – Present"
     },
     {
@@ -188,6 +231,13 @@
   ],
   "certifications": [
     {
+      "id": "full-stack",
+      "title": "Full stack Generative & Agentic AI",
+      "issuer": "Udemy",
+      "date": "Dec '26",
+      "href": "https://drive.google.com/file/d/1BB2mX9qVjWf1L_sW1-XrMwnpeRre3BlD/view?usp=drive_link"
+    },
+    {
       "id": "tcs-ion",
       "title": "Career Edge - Young Professional, Certificate of Achievement",
       "issuer": "TCS iON",
@@ -204,17 +254,20 @@
   ],
   "achievements": [
     {
+      "id": "senator",
+      "title": "Leadership: Elected Student Senator for the academic year 2026–27."
+    },
+    {
       "id": "gate",
       "title": "AIR 2217 in GATE 2026, Electronics & Communication"
     },
     {
       "id": "odoo-hackathon",
-      "title": "Odoo Hackathon Finalists - Ranked 150 out of 20,000 teams.",
-      "detail": "To be held on 5-6 September"
+      "title": "Odoo Hackathon '26 Finalists"
     },
     {
       "id": "lnmiit-rank",
-      "title": "Top 7% of students at LNMIIT",
+      "title": "Top 15% of students at LNMIIT",
       "detail": "By academic performance"
     },
     {
@@ -237,39 +290,27 @@
     {
       "id": "education",
       "title": "Education",
-      "description": "B.Tech in Electronics & Communication Engineering at LNMIIT Jaipur, 7.81 CGPA.",
+      "description": "B.Tech in Electronics & Communication Engineering from LNMIIT Jaipur, with a 7.82 CGPA and strong foundations in engineering and computing.",
       "icon": "GraduationCap"
     },
     {
       "id": "focus",
-      "title": "Current Focus",
-      "description": "Shipping AI-integrated full-stack products — from streaming LLM APIs to production auth systems.",
+      "title": "AI Engineering",
+      "description": "Building intelligent AI-powered applications by combining LLMs, backend engineering, and modern full-stack technologies.",
       "icon": "Target"
     },
     {
       "id": "backend",
-      "title": "Backend Development",
-      "description": "Type-safe REST APIs, JWT auth, session security, and relational + document databases.",
+      "title": "Backend & Systems",
+      "description": "Developing scalable backend systems with type-safe APIs, authentication, session management, and relational and NoSQL databases.",
       "icon": "Server"
-    },
-    {
-      "id": "ai-engineering",
-      "title": "AI Engineering",
-      "description": "Integrating LLMs like Gemini into real products: streaming generation, prompting, structured output.",
-      "icon": "Sparkles"
     },
     {
       "id": "problem-solving",
       "title": "Problem Solving",
-      "description": "Strong CS fundamentals — DSA, OOP, DBMS, OS, Computer Networks — applied to real systems.",
+      "description": "Strong CS fundamentals in DSA, OOP, DBMS, OS, and Computer Networks, with an engineering mindset for solving complex problems.",
       "icon": "Puzzle"
-    },
-    {
-      "id": "interests",
-      "title": "Interests",
-      "description": "Electronics-rooted engineer exploring where signal processing, systems, and AI intersect.",
-      "icon": "Radio"
     }
   ],
-  "lastSyncedAt": "2026-08-26T19:25:20.519Z"
+  "lastSyncedAt": "2026-12-09T07:41:10.207Z"
 }

@@ -17,8 +17,8 @@ export function Projects() {
     <section id="projects" className="container-page py-24 md:py-32">
       <SectionHeading
         eyebrow="Featured Projects"
-        title="Two systems, built end to end."
-        description="Selected work spanning AI product engineering and backend security."
+        title="Production systems, built end to end."
+        description="Selected work spanning multi-agent AI, AI product engineering, backend security and financial systems."
       />
 
       <div className="space-y-4">

@@ -1,6 +1,6 @@
 export const profile = {
   name: "Vaibhav Garg",
-  role: "AI Full-Stack Developer",
+  role: "AI Engineer",
   location: "Jaipur, India",
   phone: "+91-7060684146",
   email: "23uec638@lnmiit.ac.in",
@@ -11,6 +11,6 @@ export const profile = {
   institute: "The LNM Institute of Information Technology, Jaipur",
   degree: "B.Tech, Electronics & Communication Engineering",
   tagline:
-    "I build production-ready applications end to end — from typed backends and auth systems to AI-integrated product experiences.",
+    "Engineering intelligence into ideas — building AI that thinks, systems that scale, and products that matter.",
   status: "Open to Software Engineering & AI Engineering roles",
 };

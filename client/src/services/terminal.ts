@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3010";
+
+const MAX_HISTORY_CONTENT = 2000;
 
 export class TerminalApiError extends Error {
   statusCode?: number;
@@ -48,15 +50,30 @@ export interface TerminalInfoResponse {
 export async function askTerminalAi(
   message: string,
   history: TerminalMessagePayload[] = [],
+  signal?: AbortSignal,
 ): Promise<TerminalQueryResponse> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 20000);
+  let timedOut = false;
+  const timeoutId = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 20000);
+  // Forward caller cancellation (e.g. the terminal being cleared).
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener("abort", () => controller.abort(), { once: true });
 
   try {
     const res = await fetch(`${API_URL}/api/terminal`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history }),
+      body: JSON.stringify({
+        message,
+        // Server accepts at most 2000 chars per history item.
+        history: history.map((h) => ({
+          ...h,
+          content: h.content.slice(0, MAX_HISTORY_CONTENT),
+        })),
+      }),
       signal: controller.signal,
     });
 
@@ -80,6 +97,8 @@ export async function askTerminalAi(
     }
 
     if (error instanceof Error && error.name === "AbortError") {
+      // Cancelled by the caller: surface as-is so the UI can ignore it.
+      if (!timedOut) throw error;
       throw new TerminalApiError(
         "Request timed out. The server took too long to respond.",
       );
