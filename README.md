@@ -157,9 +157,3 @@ npm run dev
 I'm always open to discussing software engineering, AI, full-stack development, internships, and exciting opportunities.
 
 If you have an opportunity or would like to collaborate, feel free to reach out through LinkedIn or email.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
