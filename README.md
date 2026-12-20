@@ -1,7 +1,7 @@
 <h1 align="center">Vaibhav Garg</h1>
 
 <p align="center">
-  <strong>AI Full-Stack Developer | B.Tech (ECE) @ LNMIIT Jaipur</strong>
+  <strong>AI Engineer | Agentic Systems, from interface to inference</strong>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ This repository contains the source code for my personal portfolio website, wher
 
 ## About Me
 
-I'm an AI Full-Stack Developer who enjoys building scalable web applications, secure backend systems, and AI-powered developer tools. I enjoy turning complex ideas into production-ready software while focusing on clean architecture, performance, and user experience.
+I'm Vaibhav Garg, an AI engineer who builds intelligent products end to end. I started in full-stack development with Next.js, React, TypeScript and Node.js, and now I design agentic AI systems: LLMs that plan, call tools and complete multi-step tasks. Next I'm moving deeper into LLM inference, learning how models are served, optimized and scaled in production.
 
 Currently pursuing a B.Tech in Electronics & Communication Engineering at **The LNM Institute of Information Technology (LNMIIT), Jaipur**.
 

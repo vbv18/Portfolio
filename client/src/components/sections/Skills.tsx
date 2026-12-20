@@ -13,8 +13,8 @@ export function Skills() {
       <div className="container-page">
         <SectionHeading
           eyebrow="Skills"
-          title="A full-stack toolbox, organized by layer."
-          description="From typed languages to AI integration — the tools used to ship production systems."
+          title="AI engineering on a full-stack foundation."
+          description="From agentic AI to typed full-stack foundations — the tools used to ship production systems."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

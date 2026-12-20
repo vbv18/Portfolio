@@ -7,9 +7,9 @@ import { scrollToId } from "@/utils/dom";
 
 const consoleLines = [
   "> whoami",
-  "vaibhav_garg — ai full-stack developer",
+  "vaibhav_garg — ai engineer",
   "> stack --primary",
-  "react · node.js · typescript · postgresql · gemini api",
+  "react · node.js · typescript · postgresql · langgraph ",
   "> status",
   "available for software & ai engineering roles",
 ];
@@ -42,11 +42,11 @@ export function Hero() {
           </div>
 
           <h1 className="font-display text-4xl font-medium leading-[1.08] text-balance text-ink sm:text-5xl lg:text-6xl">
-            Building AI-integrated products, from database to interface.
+            {profile.tagline}
           </h1>
 
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted">
-            {profile.tagline}
+            {profile.shortBio}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

@@ -2,10 +2,16 @@ import type { SkillCategory } from "@/types";
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "languages",
+    id: "ai",
     eyebrow: "01",
-    title: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "C/C++", "HTML", "CSS"],
+    title: "AI / LLMs",
+    items: [
+      "AI SDK",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Prompt Engineering",
+    ],
   },
   {
     id: "frontend",
@@ -27,8 +33,14 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    id: "databases",
+    id: "languages",
     eyebrow: "04",
+    title: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "C/C++", "HTML", "CSS"],
+  },
+  {
+    id: "databases",
+    eyebrow: "05",
     title: "Databases & ORM",
     items: [
       "PostgreSQL",
@@ -38,18 +50,6 @@ export const skillCategories: SkillCategory[] = [
       "Supabase",
       "Prisma",
       "Mongoose",
-    ],
-  },
-  {
-    id: "ai",
-    eyebrow: "05",
-    title: "AI / LLMs",
-    items: [
-      "AI SDK",
-      "LangChain",
-      "LangGraph",
-      "RAG",
-      "Prompt Engineering",
     ],
   },
   {
@@ -74,11 +74,11 @@ export const skillCategories: SkillCategory[] = [
     eyebrow: "07",
     title: "Core CS",
     items: [
-      "Data Structures & Algorithms",
+      "Data Structures",
       "Object-Oriented Programming",
-      "DBMS",
-      "Operating Systems",
       "Computer Networks",
+      "Operating Systems",
+      "DBMS",
     ],
   },
 ];

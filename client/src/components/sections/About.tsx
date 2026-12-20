@@ -1,5 +1,4 @@
 import {
-  GraduationCap,
   Target,
   Server,
   Sparkles,
@@ -9,12 +8,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { aboutCards } from "@/data/history";
+import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 
 const icons: Record<string, LucideIcon> = {
-  GraduationCap,
   Target,
   Server,
   Sparkles,
@@ -29,7 +28,7 @@ export function About() {
       <SectionHeading
         eyebrow="About"
         title="An engineer who ships the whole system."
-        description="Grounded in electronics and core CS, working across backend, frontend, and applied AI."
+        description={profile.about}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

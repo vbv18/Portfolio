@@ -191,10 +191,9 @@ export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
     if (normalized === "about" || normalized === "bio") {
       addAssistantMessage(`### About Vaibhav Garg:
 **${profile.name}** — ${profile.role} (${profile.location})
-${profile.tagline}
+${profile.about}
 
-**Status:** ${profile.status}
-**Degree:** ${profile.degree}, ${profile.institute}`);
+**Status:** ${profile.status}`);
       return true;
     }
 
@@ -215,7 +214,7 @@ ${profile.tagline}
 
     if (normalized === "help") {
       addAssistantMessage(`### Available Terminal Commands & Navigation:
-- \`projects\` — Display featured full-stack & AI projects
+- \`projects\` — Display featured AI & full-stack projects
 - \`skills\` — Overview of languages, frameworks, databases, and tools
 - \`experience\` — Details of Bharat Electronics Limited (BEL) internship
 - \`education\` — Academic records and degrees

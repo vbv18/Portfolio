@@ -1,3 +1,21 @@
+export interface Profile {
+  name: string;
+  role: string;
+  location: string;
+  phone: string;
+  email: string;
+  linkedin: string;
+  linkedinLabel: string;
+  github: string;
+  githubLabel: string;
+  institute: string;
+  degree: string;
+  tagline: string;
+  about: string;
+  shortBio: string;
+  status: string;
+}
+
 export interface NavLink {
   label: string;
   href: string;

@@ -105,13 +105,6 @@ export const achievements: AchievementItem[] = [
 
 export const aboutCards: AboutCard[] = [
   {
-    id: "education",
-    title: "Education",
-    description:
-      "B.Tech in Electronics & Communication Engineering from LNMIIT Jaipur, with a 7.82 CGPA and strong foundations in engineering and computing.",
-    icon: "GraduationCap",
-  },
-  {
     id: "focus",
     title: "AI Engineering",
     description:

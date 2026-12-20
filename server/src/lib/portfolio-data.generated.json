@@ -10,7 +10,9 @@
     "githubLabel": "github.com/vbv18",
     "institute": "The LNM Institute of Information Technology, Jaipur",
     "degree": "B.Tech, Electronics & Communication Engineering",
-    "tagline": "Engineering intelligence into ideas — building AI that thinks, systems that scale, and products that matter.",
+    "tagline": "AI Engineer building agentic systems, from interface to inference.",
+    "about": "I'm Vaibhav Garg, an AI engineer who builds intelligent products end to end. I started in full-stack development with Next.js, React, TypeScript and Node.js, and now I design agentic AI systems: LLMs that plan, call tools and complete multi-step tasks. Next I'm moving deeper into LLM inference, learning how models are served, optimized and scaled in production.",
+    "shortBio": "AI engineer with a full-stack background, building agentic systems where LLMs plan, use tools and get work done. Now going deeper into LLM inference and serving models at scale.",
     "status": "Open to Software Engineering & AI Engineering roles"
   },
   "projects": [
@@ -101,16 +103,15 @@
   ],
   "skills": [
     {
-      "id": "languages",
+      "id": "ai",
       "eyebrow": "01",
-      "title": "Languages",
+      "title": "AI / LLMs",
       "items": [
-        "TypeScript",
-        "JavaScript",
-        "Python",
-        "C/C++",
-        "HTML",
-        "CSS"
+        "AI SDK",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "Prompt Engineering"
       ]
     },
     {
@@ -138,8 +139,21 @@
       ]
     },
     {
-      "id": "databases",
+      "id": "languages",
       "eyebrow": "04",
+      "title": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "C/C++",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "id": "databases",
+      "eyebrow": "05",
       "title": "Databases & ORM",
       "items": [
         "PostgreSQL",
@@ -149,18 +163,6 @@
         "Supabase",
         "Prisma",
         "Mongoose"
-      ]
-    },
-    {
-      "id": "ai",
-      "eyebrow": "05",
-      "title": "AI / LLMs",
-      "items": [
-        "AI SDK",
-        "LangChain",
-        "LangGraph",
-        "RAG",
-        "Prompt Engineering"
       ]
     },
     {
@@ -288,12 +290,6 @@
   ],
   "aboutCards": [
     {
-      "id": "education",
-      "title": "Education",
-      "description": "B.Tech in Electronics & Communication Engineering from LNMIIT Jaipur, with a 7.82 CGPA and strong foundations in engineering and computing.",
-      "icon": "GraduationCap"
-    },
-    {
       "id": "focus",
       "title": "AI Engineering",
       "description": "Building intelligent AI-powered applications by combining LLMs, backend engineering, and modern full-stack technologies.",
@@ -312,5 +308,5 @@
       "icon": "Puzzle"
     }
   ],
-  "lastSyncedAt": "2026-12-09T07:41:10.207Z"
+  "lastSyncedAt": "2026-12-20T12:33:21.460Z"
 }
