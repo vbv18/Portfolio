@@ -53,6 +53,13 @@ export const certifications: CertificationItem[] = [
     href: "https://drive.google.com/file/d/1BB2mX9qVjWf1L_sW1-XrMwnpeRre3BlD/view?usp=drive_link",
   },
   {
+    id: "ai-fluency-4d",
+    title: "AI Fluency",
+    issuer: "Claude Academy",
+    date: "Dec '26",
+    href: "https://drive.google.com/file/d/1qX2AyTTxK1_lFaSkdwnVZrRxjwBE1_U5/view?usp=drive_link",
+  },
+  {
     id: "tcs-ion",
     title: "Career Edge - Young Professional, Certificate of Achievement",
     issuer: "TCS iON",
