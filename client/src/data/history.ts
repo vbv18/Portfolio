@@ -26,7 +26,7 @@ export const education: EducationItem[] = [
     degree: "B.Tech, Electronics & Communication Engineering",
     institute: "The LNM Institute of Information Technology, Jaipur",
     score: "7.82 CGPA",
-    period: "Aug 2023 – Present",
+    period: "Aug 2023 – May 2027 (expected)",
   },
   {
     id: "xii",
@@ -78,7 +78,8 @@ export const certifications: CertificationItem[] = [
 export const achievements: AchievementItem[] = [
   {
     id: "senator",
-    title: "Leadership: Elected Student Senator for the academic year 2026–27.",
+    title: "Elected Student Senator, 2026–27",
+    detail: "Student leadership at LNMIIT",
   },
   {
     id: "gate",
@@ -86,12 +87,12 @@ export const achievements: AchievementItem[] = [
   },
   {
     id: "odoo-hackathon",
-    title: "Odoo Hackathon '26 Finalists",
+    title: "Finalist, Odoo Hackathon '26",
   },
   {
     id: "lnmiit-rank",
-    title: "Top 15% of students at LNMIIT",
-    detail: "By academic performance",
+    title: "Top 15% of the ECE department at LNMIIT",
+    detail: "By cumulative academic performance",
   },
   {
     id: "elitmus",
@@ -112,24 +113,24 @@ export const achievements: AchievementItem[] = [
 
 export const aboutCards: AboutCard[] = [
   {
-    id: "focus",
-    title: "AI Engineering",
+    id: "orchestration",
+    title: "Orchestration",
     description:
-      "Building intelligent AI-powered applications by combining LLMs, backend engineering, and modern full-stack technologies.",
-    icon: "Target",
+      "Routing each request to the right specialist agent with LangGraph, using simple rules where they are enough and a model where they are not.",
+    icon: "Workflow",
   },
   {
-    id: "backend",
-    title: "Backend & Systems",
+    id: "tools",
+    title: "Tools & Context",
     description:
-      "Developing scalable backend systems with type-safe APIs, authentication, session management, and relational and NoSQL databases.",
-    icon: "Server",
+      "Giving agents typed tools, web search and document retrieval, and choosing what goes into each prompt so long conversations stay on track.",
+    icon: "Wrench",
   },
   {
-    id: "problem-solving",
-    title: "Problem Solving",
+    id: "reliability",
+    title: "Guardrails & Reliability",
     description:
-      "Strong CS fundamentals in DSA, OOP, DBMS, OS, and Computer Networks, with an engineering mindset for solving complex problems.",
-    icon: "Puzzle",
+      "Planning for failure with step limits, backup model providers, rate limits, prompt-injection checks and credits that cannot be overspent.",
+    icon: "ShieldCheck",
   },
 ];

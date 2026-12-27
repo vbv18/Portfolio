@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * (an IntersectionObserver created up-front would never see late sections).
  */
 export function useActiveSection(sectionIds: string[]) {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "");
+  const [activeId, setActiveId] = useState<string>("");
   const key = sectionIds.join("|");
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export function useActiveSection(sectionIds: string[]) {
       frame = 0;
       // Active = last section whose top has crossed 35% down the viewport.
       const line = window.innerHeight * 0.35;
-      let current = ids[0] ?? "";
+      let current = "";
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;

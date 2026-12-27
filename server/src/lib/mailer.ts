@@ -26,7 +26,7 @@ export async function sendContactEmail(payload: ContactPayload) {
   const { name, email, subject, message } = payload;
 
   await transporter.sendMail({
-    // .env.example leaves these blank, and a blank value bypasses zod defaults.
+    // Both are optional and fall back to the sending account.
     from: `"Portfolio Contact Form" <${env.CONTACT_FROM_EMAIL || env.SMTP_USER}>`,
     to: env.CONTACT_TO_EMAIL || env.SMTP_USER,
     replyTo: email,

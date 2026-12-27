@@ -6,10 +6,10 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="border-t border-border bg-surface-2/40 py-24 md:py-32"
+      className="border-t border-border bg-surface-2/40 py-20 md:py-28"
     >
       <div className="container-page">
-        <SectionHeading eyebrow="Experience" title="Time in the field." />
+        <SectionHeading eyebrow="Experience" title="Industry internship." />
 
         <div className="relative max-w-2xl border-l border-border pl-8">
           {experience.map((item, i) => (

@@ -7,10 +7,7 @@ import { cn } from "@/lib/utils";
 
 export function Credentials() {
   return (
-    <section
-      id="education"
-      className="border-t border-border bg-surface-2/40 py-24 md:py-32"
-    >
+    <section id="education" className="border-t border-border py-20 md:py-28">
       <div className="container-page grid gap-14 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow="Education" title="Academic record." />
@@ -38,10 +35,7 @@ export function Credentials() {
         </div>
 
         <div>
-          <SectionHeading
-            eyebrow="Certifications"
-            title="Verified credentials."
-          />
+          <SectionHeading eyebrow="Certifications" title="Courses completed." />
           <div className="space-y-4">
             {certifications.map((cert, i) => {
               const card = (

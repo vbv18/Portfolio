@@ -22,31 +22,6 @@ export interface TerminalQueryResponse {
   model?: string;
 }
 
-export interface TerminalInfoResponse {
-  name: string;
-  role: string;
-  status: string;
-  location: string;
-  projects: Array<{
-    id: string;
-    title: string;
-    tagline: string;
-    tech: string[];
-    githubUrl?: string;
-    liveUrl?: string;
-  }>;
-  skills: Array<{
-    id: string;
-    title: string;
-    eyebrow: string;
-    items: string[];
-  }>;
-  email: string;
-  linkedin: string;
-  github: string;
-  lastSyncedAt?: string;
-}
-
 export async function askTerminalAi(
   message: string,
   history: TerminalMessagePayload[] = [],
@@ -60,7 +35,8 @@ export async function askTerminalAi(
   }, 20000);
   // Forward caller cancellation (e.g. the terminal being cleared).
   if (signal?.aborted) controller.abort();
-  else signal?.addEventListener("abort", () => controller.abort(), { once: true });
+  else
+    signal?.addEventListener("abort", () => controller.abort(), { once: true });
 
   try {
     const res = await fetch(`${API_URL}/api/terminal`, {
@@ -107,15 +83,5 @@ export async function askTerminalAi(
     throw new TerminalApiError(
       "Unable to connect to the AI terminal service. Please ensure the backend server is running.",
     );
-  }
-}
-
-export async function fetchTerminalInfo(): Promise<TerminalInfoResponse | null> {
-  try {
-    const res = await fetch(`${API_URL}/api/terminal/info`);
-    if (!res.ok) return null;
-    return (await res.json()) as TerminalInfoResponse;
-  } catch {
-    return null;
   }
 }

@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 
-export function useTypewriter(lines: string[], speed = 28, lineDelay = 260) {
+export function useTypewriter(
+  lines: string[],
+  speed = 28,
+  lineDelay = 260,
+  skip = false,
+) {
   const [output, setOutput] = useState<string[]>(() => lines.map(() => ""));
   const [doneIndex, setDoneIndex] = useState(-1);
 
   useEffect(() => {
+    if (skip) {
+      setOutput(lines);
+      setDoneIndex(lines.length - 1);
+      return;
+    }
+
     let cancelled = false;
 
     async function run() {
@@ -29,7 +40,7 @@ export function useTypewriter(lines: string[], speed = 28, lineDelay = 260) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [lines, speed, lineDelay, skip]);
 
-  return { output, doneIndex, complete: doneIndex === lines.length - 1 };
+  return { output, doneIndex };
 }

@@ -8,8 +8,11 @@ export interface Profile {
   linkedinLabel: string;
   github: string;
   githubLabel: string;
+  x: string;
+  xLabel: string;
   institute: string;
   degree: string;
+  graduation: string;
   tagline: string;
   about: string;
   shortBio: string;
@@ -30,11 +33,16 @@ export interface SkillCategory {
 
 export interface Project {
   id: string;
+  /** Agentic projects get the full card; foundation work a compact one. */
+  kind: "agentic" | "foundation";
   title: string;
   tagline: string;
   duration: string;
   tech: string[];
   overview: string;
+  /** Main path through the system, shown as a small diagram. */
+  flow?: string[];
+  facts?: { value: string; label: string }[];
   highlights: string[];
   impact: string;
   githubUrl?: string;

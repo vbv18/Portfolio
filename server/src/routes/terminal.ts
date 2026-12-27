@@ -3,10 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 import { env } from "../lib/env.js";
 import { terminalMessageSchema } from "../lib/validation.js";
 import { terminalRateLimiter } from "../middleware/rate-limiter.js";
-import {
-  getDynamicSystemPrompt,
-  getPortfolioData,
-} from "../lib/portfolio-context-adapter.js";
+import { getDynamicSystemPrompt } from "../lib/portfolio-context-adapter.js";
 
 export const terminalRouter = Router();
 
@@ -20,30 +17,6 @@ function getAiClient(): GoogleGenAI | null {
   }
   return aiClient;
 }
-
-// GET /api/terminal/info - Fast local info summary for terminal commands
-terminalRouter.get("/info", (_req: Request, res: Response) => {
-  const data = getPortfolioData();
-  return res.json({
-    name: data.profile.name,
-    role: data.profile.role,
-    status: data.profile.status,
-    location: data.profile.location,
-    projects: data.projects.map((p) => ({
-      id: p.id,
-      title: p.title,
-      tagline: p.tagline,
-      tech: p.tech,
-      githubUrl: p.githubUrl,
-      liveUrl: p.liveUrl,
-    })),
-    skills: data.skills,
-    email: data.profile.email,
-    linkedin: data.profile.linkedin,
-    github: data.profile.github,
-    lastSyncedAt: data.lastSyncedAt,
-  });
-});
 
 // POST /api/terminal - Grounded Q&A via Gemini Interactions API
 terminalRouter.post(
@@ -94,7 +67,8 @@ terminalRouter.post(
         input: inputSteps,
         store: false,
         generation_config: {
-          max_output_tokens: 1000,
+          // Includes thinking tokens, so leave room or long answers get cut off.
+          max_output_tokens: 3000,
           thinking_level: "low",
         },
       });

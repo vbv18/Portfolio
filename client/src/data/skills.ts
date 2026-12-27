@@ -4,24 +4,24 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "ai",
     eyebrow: "01",
-    title: "AI / LLMs",
+    title: "Agentic AI",
     items: [
-      "AI SDK",
-      "LangChain",
       "LangGraph",
+      "LangChain",
+      "Vercel AI SDK",
+      "Multi-Agent Orchestration",
+      "Tool Calling",
       "RAG",
+      "Vector Search",
       "Prompt Engineering",
+      "Gemini API",
+      "Groq API",
+      "OpenRouter",
     ],
   },
   {
-    id: "frontend",
-    eyebrow: "02",
-    title: "Frontend",
-    items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS"],
-  },
-  {
     id: "backend",
-    eyebrow: "03",
+    eyebrow: "02",
     title: "Backend",
     items: [
       "Node.js",
@@ -31,6 +31,12 @@ export const skillCategories: SkillCategory[] = [
       "ACID Transactions",
       "Idempotent APIs",
     ],
+  },
+  {
+    id: "frontend",
+    eyebrow: "03",
+    title: "Frontend",
+    items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS"],
   },
   {
     id: "languages",

@@ -2,20 +2,23 @@ import type { Profile } from "@/types";
 
 export const profile = {
   name: "Vaibhav Garg",
-  role: "AI Engineer",
+  role: "Builds agentic AI systems",
   location: "Jaipur, India",
   phone: "+91-7060684146",
-  email: "23uec638@lnmiit.ac.in",
+  email: "vaibhavgarg1804@gmail.com",
   linkedin: "https://linkedin.com/in/vbvgarg",
   linkedinLabel: "linkedin.com/in/vbvgarg",
   github: "https://github.com/vbv18",
   githubLabel: "github.com/vbv18",
+  x: "https://x.com/vbv1804",
+  xLabel: "x.com/vbv1804",
   institute: "The LNM Institute of Information Technology, Jaipur",
   degree: "B.Tech, Electronics & Communication Engineering",
-  tagline: "AI Engineer building agentic systems, from interface to inference.",
+  graduation: "May 2027",
+  tagline: "I build AI agents that plan, use tools and finish the job.",
   about:
-    "I'm Vaibhav Garg, an AI engineer who builds intelligent products end to end. I started in full-stack development with Next.js, React, TypeScript and Node.js, and now I design agentic AI systems: LLMs that plan, call tools and complete multi-step tasks. Next I'm moving deeper into LLM inference, learning how models are served, optimized and scaled in production.",
+    "I came to agents from full-stack development, so I build the whole system around the model: the graph that routes work, the tools it can call, the data it reads, and the login, credits and limits that make it safe to put in front of users.",
   shortBio:
-    "AI engineer with a full-stack background, building agentic systems where LLMs plan, use tools and get work done. Now going deeper into LLM inference and serving models at scale.",
-  status: "Open to Software Engineering & AI Engineering roles",
+    "I design multi-agent systems with LangGraph and tool-calling workflows with the Vercel AI SDK, then ship them as complete products with Node.js, React and TypeScript.",
+  status: "Open to opportunities",
 } as const satisfies Profile;

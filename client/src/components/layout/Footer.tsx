@@ -1,5 +1,9 @@
 import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  XIcon,
+} from "@/components/icons/brand-icons";
 import { profile } from "@/data/profile";
 
 export function Footer() {
@@ -29,6 +33,15 @@ export function Footer() {
             className="text-muted transition-colors hover:text-accent"
           >
             <LinkedinIcon width={18} height={18} />
+          </a>
+          <a
+            href={profile.x}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="X"
+            className="text-muted transition-colors hover:text-accent"
+          >
+            <XIcon width={16} height={16} />
           </a>
           <a
             href={`mailto:${profile.email}`}

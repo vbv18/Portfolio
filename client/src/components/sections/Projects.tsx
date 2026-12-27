@@ -1,151 +1,205 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, ChevronDown } from "lucide-react";
+import { Fragment } from "react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons/brand-icons";
 import { projects } from "@/data/projects";
+import type { Project } from "@/types";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+
+const agentic = projects.filter((p) => p.kind === "agentic");
+const foundation = projects.filter((p) => p.kind === "foundation");
 
 export function Projects() {
-  const [openId, setOpenId] = useState<string | null>(projects[0]?.id ?? null);
-
   return (
-    <section id="projects" className="container-page py-24 md:py-32">
-      <SectionHeading
-        eyebrow="Featured Projects"
-        title="Production systems, built end to end."
-        description="Selected work spanning multi-agent AI, AI product engineering, backend security and financial systems."
-      />
+    <section id="projects" className="border-t border-border py-20 md:py-28">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Projects"
+          title="Agents that do real work."
+          description="Two agentic products, built end to end. Try the live versions or read the code."
+        />
 
-      <div className="space-y-4">
-        {projects.map((project, index) => {
-          const isOpen = openId === project.id;
-          return (
-            <Reveal key={project.id} delay={index * 0.06}>
-              <Card className="overflow-hidden p-0">
-                <button
-                  onClick={() => setOpenId(isOpen ? null : project.id)}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-left"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="mt-1 font-mono text-xs text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl font-medium text-ink">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted">
-                        {project.tagline}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="hidden font-mono text-xs text-muted sm:inline">
-                      {project.duration}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={cn(
-                        "text-muted transition-transform duration-300",
-                        isOpen && "rotate-180",
-                      )}
-                    />
-                  </div>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="border-t border-border px-6 pb-6 pt-5 md:pl-14">
-                        <p className="max-w-2xl text-sm leading-relaxed text-ink">
-                          {project.overview}
-                        </p>
-
-                        <ul className="mt-5 space-y-2.5">
-                          {project.highlights.map((h, i) => (
-                            <li
-                              key={i}
-                              className="flex gap-3 text-sm leading-relaxed text-muted"
-                            >
-                              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="mt-5 rounded-sm border border-border bg-surface-2 px-4 py-3">
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                            Impact
-                          </span>
-                          <p className="mt-1 text-sm text-ink">
-                            {project.impact}
-                          </p>
-                        </div>
-
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {project.tech.map((t) => (
-                            <Badge key={t}>{t}</Badge>
-                          ))}
-                        </div>
-
-                        <div className="mt-6 flex flex-wrap gap-3">
-                          {project.githubUrl && (
-                            <Button variant="outline" size="sm" asChild>
-                              <a
-                                href={project.githubUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                              >
-                                <GithubIcon width={14} height={14} />
-                                GitHub
-                              </a>
-                            </Button>
-                          )}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            disabled={!project.liveUrl}
-                            asChild={Boolean(project.liveUrl)}
-                          >
-                            {project.liveUrl ? (
-                              <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                              >
-                                <ExternalLink size={14} strokeWidth={1.75} />
-                                Live Demo
-                              </a>
-                            ) : (
-                              <span className="flex items-center gap-2">
-                                <ExternalLink size={14} strokeWidth={1.75} />
-                                Live Demo unavailable
-                              </span>
-                            )}
-                          </Button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Card>
+        <div className="space-y-6">
+          {agentic.map((project) => (
+            <Reveal key={project.id}>
+              <AgenticCard project={project} />
             </Reveal>
-          );
-        })}
+          ))}
+        </div>
+
+        <h3 className="mb-5 mt-14 font-display text-xl font-medium text-ink">
+          Backend foundation
+        </h3>
+        <div className="space-y-6">
+          {foundation.map((project) => (
+            <Reveal key={project.id}>
+              <FoundationCard project={project} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+function AgenticCard({ project }: { project: Project }) {
+  return (
+    <Card className="p-0">
+      <div className="p-6 md:p-8">
+        <ProjectHeader project={project} />
+        <p className="mt-5 max-w-3xl leading-relaxed text-ink">
+          {project.overview}
+        </p>
+        {project.flow && <Flow steps={project.flow} />}
+      </div>
+
+      {project.facts && (
+        <dl className="grid grid-cols-3 divide-x divide-border border-y border-border">
+          {project.facts.map((fact) => (
+            <div
+              key={fact.label}
+              className="flex flex-col-reverse justify-end gap-1 px-3 py-4 sm:px-6 md:px-8"
+            >
+              <dt className="text-xs leading-snug text-muted sm:text-sm">
+                {fact.label}
+              </dt>
+              <dd className="font-display text-xl font-medium text-accent sm:text-2xl">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div className="grid gap-8 p-6 md:p-8 lg:grid-cols-[1.6fr_1fr]">
+        <div>
+          <h4 className="text-sm font-medium text-ink">What I built</h4>
+          <Highlights items={project.highlights} />
+        </div>
+        <div className="space-y-6">
+          <div>
+            <h4 className="text-sm font-medium text-ink">Result</h4>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {project.impact}
+            </p>
+          </div>
+          <div>
+            <h4 className="mb-3 text-sm font-medium text-ink">Built with</h4>
+            <TechList items={project.tech} />
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function FoundationCard({ project }: { project: Project }) {
+  return (
+    <Card>
+      <ProjectHeader project={project} />
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink">
+        {project.overview}
+      </p>
+      <details className="group mt-4">
+        <summary className="w-fit cursor-pointer text-sm text-muted transition-colors hover:text-ink">
+          Engineering details
+        </summary>
+        <Highlights items={project.highlights} />
+      </details>
+      <div className="mt-5">
+        <TechList items={project.tech} />
+      </div>
+    </Card>
+  );
+}
+
+function ProjectHeader({ project }: { project: Project }) {
+  return (
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <h3 className="font-display text-2xl font-medium text-ink">
+          {project.title}
+        </h3>
+        <p className="mt-1 text-sm text-muted">
+          {project.tagline} · {project.duration}
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-3">
+        {project.liveUrl && (
+          <Button size="sm" asChild>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`${project.title} live demo`}
+            >
+              <ExternalLink size={14} strokeWidth={1.75} />
+              Live demo
+            </a>
+          </Button>
+        )}
+        {project.githubUrl && (
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`${project.title} code on GitHub`}
+            >
+              <GithubIcon width={14} height={14} />
+              Code
+            </a>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <ol className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      {steps.map((step, i) => (
+        <Fragment key={step}>
+          {i > 0 && (
+            <li aria-hidden="true" className="pl-3 text-circuit sm:pl-0">
+              <ArrowRight size={14} className="rotate-90 sm:rotate-0" />
+            </li>
+          )}
+          <li className="w-fit rounded-sm border border-border bg-surface-2 px-3 py-1.5 font-mono text-xs text-ink">
+            {step}
+          </li>
+        </Fragment>
+      ))}
+    </ol>
+  );
+}
+
+function Highlights({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 space-y-2.5">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="flex gap-3 text-sm leading-relaxed text-muted"
+        >
+          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TechList({ items }: { items: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {items.map((t) => (
+        <Badge key={t}>{t}</Badge>
+      ))}
+    </div>
   );
 }

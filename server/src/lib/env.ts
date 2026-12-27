@@ -11,8 +11,8 @@ const envSchema = z.object({
   SMTP_SECURE: z.string().default("false"),
   SMTP_USER: z.string().optional().default(""),
   SMTP_PASS: z.string().optional().default(""),
-  CONTACT_TO_EMAIL: z.string().default("admin@example.com"),
-  CONTACT_FROM_EMAIL: z.string().default("admin@example.com"),
+  CONTACT_TO_EMAIL: z.string().optional().default(""),
+  CONTACT_FROM_EMAIL: z.string().optional().default(""),
 });
 
 const parsed = envSchema.safeParse(process.env);

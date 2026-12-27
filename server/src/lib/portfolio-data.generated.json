@@ -1,83 +1,132 @@
 {
   "profile": {
     "name": "Vaibhav Garg",
-    "role": "AI Engineer",
+    "role": "Builds agentic AI systems",
     "location": "Jaipur, India",
-    "email": "23uec638@lnmiit.ac.in",
+    "email": "vaibhavgarg1804@gmail.com",
     "linkedin": "https://linkedin.com/in/vbvgarg",
     "linkedinLabel": "linkedin.com/in/vbvgarg",
     "github": "https://github.com/vbv18",
     "githubLabel": "github.com/vbv18",
+    "x": "https://x.com/vbv1804",
+    "xLabel": "x.com/vbv1804",
     "institute": "The LNM Institute of Information Technology, Jaipur",
     "degree": "B.Tech, Electronics & Communication Engineering",
-    "tagline": "AI Engineer building agentic systems, from interface to inference.",
-    "about": "I'm Vaibhav Garg, an AI engineer who builds intelligent products end to end. I started in full-stack development with Next.js, React, TypeScript and Node.js, and now I design agentic AI systems: LLMs that plan, call tools and complete multi-step tasks. Next I'm moving deeper into LLM inference, learning how models are served, optimized and scaled in production.",
-    "shortBio": "AI engineer with a full-stack background, building agentic systems where LLMs plan, use tools and get work done. Now going deeper into LLM inference and serving models at scale.",
-    "status": "Open to Software Engineering & AI Engineering roles"
+    "graduation": "May 2027",
+    "tagline": "I build AI agents that plan, use tools and finish the job.",
+    "about": "I came to agents from full-stack development, so I build the whole system around the model: the graph that routes work, the tools it can call, the data it reads, and the login, credits and limits that make it safe to put in front of users.",
+    "shortBio": "I design multi-agent systems with LangGraph and tool-calling workflows with the Vercel AI SDK, then ship them as complete products with Node.js, React and TypeScript.",
+    "status": "Open to opportunities"
   },
   "projects": [
     {
       "id": "choreograph-ai",
+      "kind": "agentic",
       "title": "Choreograph AI",
-      "tagline": "Multi-agent AI assistant: one chat box, eight specialists",
+      "tagline": "Multi-agent assistant: one chat box, eight specialists",
       "duration": "Oct '26",
       "tech": [
-        "React",
-        "Redux Toolkit",
+        "LangGraph",
+        "LangChain",
         "Node.js",
         "Express",
-        "LangGraph",
-        "MongoDB",
-        "Redis",
+        "React",
+        "Redux Toolkit",
         "Qdrant",
+        "MongoDB",
+        "Upstash Redis",
+        "Cloudflare R2",
         "Firebase Auth",
         "Razorpay",
-        "Docker",
-        "AWS ECS Fargate",
-        "S3",
-        "CloudFront",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Vercel"
       ],
-      "overview": "A full-stack AI assistant where a LangGraph router sends each plain-English request to one of eight specialist agents (chat, coding, web search, PDF, PPT, image, PDF Q&A, vision). Built as an API gateway plus four backend services, with Google sign-in, saved conversations, a credit system and Razorpay payments.",
+      "overview": "A chatbot answers with text, but people often need a finished file. Choreograph AI reads a plain-English request and hands it to the right agent: chat, coding, web search, PDF, slides, image, PDF Q&A or vision.",
+      "flow": [
+        "Request",
+        "LangGraph router",
+        "Specialist agent",
+        "Answer or file"
+      ],
+      "facts": [
+        {
+          "value": "8",
+          "label": "specialist agents"
+        },
+        {
+          "value": "4",
+          "label": "services behind a gateway"
+        },
+        {
+          "value": "3",
+          "label": "AI model providers"
+        }
+      ],
       "highlights": [
-        "Designed a LangGraph router and eight agents; uploads are routed by simple rules and only plain-text requests call a model to choose the agent, and chat, coding and document agents fall back to a second AI provider on failure.",
-        "Generates real PDF and PowerPoint files by having models return structured JSON that code turns into the document, stored in private S3 with temporary download links; PDF Q&A uses Qdrant vector search with one collection per conversation.",
-        "Built credit and payment safety into the data layer: balance check and deduction in a single MongoDB operation, payments that can only move from unpaid to paid once, and HMAC-SHA256 signed service-to-service calls that expire after 10 seconds.",
-        "Deployed five Docker services to AWS ECS Fargate (ECR, ALB, ElastiCache Redis) with the React app on S3 + CloudFront, released by a GitHub Actions pipeline on every push to main."
+        "Designed the LangGraph router and all eight agents. File uploads are routed by simple rules, so only plain-text requests need a model call to choose an agent.",
+        "Kept agents useful when a provider fails: chat and coding switch to a second AI provider, and users are not charged for failed replies.",
+        "Generated real PDF and PowerPoint files by having models return structured JSON that code turns into the document, stored privately with temporary download links.",
+        "Built PDF Q&A (RAG) on Qdrant vector search, with a separate collection for each conversation.",
+        "Protected credits and payments with single-operation balance checks in MongoDB, one-time payment confirmation, and HMAC-signed service calls that expire after 10 seconds."
       ],
-      "impact": "Turns one chat message into the right output, whether an answer, a code file, a PDF or a slide deck, with per-agent credit billing and Redis-backed sessions that end on sign-out.",
-      "githubUrl": "https://github.com/vbv18/choreograph-ai"
+      "impact": "One message becomes the right output, whether that is an answer, a code file, a PDF or a slide deck.",
+      "githubUrl": "https://github.com/vbv18/choreograph-ai",
+      "liveUrl": "https://choreograph-ai.vercel.app"
     },
     {
       "id": "forge-ai",
+      "kind": "agentic",
       "title": "Forge AI",
-      "tagline": "AI-powered React application builder",
+      "tagline": "Prompt-to-app builder with a code-editing agent",
       "duration": "Jun '26 – Jul '26",
       "tech": [
+        "Vercel AI SDK",
+        "Gemini API",
         "Next.js",
         "React",
         "TypeScript",
-        "Node.js",
+        "Sandpack",
+        "Prisma",
+        "PostgreSQL",
         "Supabase",
         "Clerk",
-        "Prisma",
-        "Gemini API",
-        "Vercel AI SDK",
-        "Sandpack",
         "Arcjet"
       ],
-      "overview": "A full-stack AI application builder that turns natural language prompts into production-ready, multi-file React projects, with live sandboxed previews, streaming AI responses, and persistent workspaces.",
-      "highlights": [
-        "Architected a real-time code generation pipeline with the Gemini API and Vercel AI SDK, supporting image-assisted prompting, structured multi-file project generation, and conversational AI-driven code refinement.",
-        "Built a scalable backend with Prisma, PostgreSQL, and Supabase for project persistence and credit-based subscription management.",
-        "Secured APIs with Clerk authentication, role-based authorization, and Arcjet rate limiting to prevent abuse."
+      "overview": "Describe an app and Forge AI writes a multi-file React project that runs in the browser. Ask for a change and an agent edits the project file by file while you watch.",
+      "flow": [
+        "Prompt",
+        "Agent plans edits",
+        "update_file tool",
+        "Live preview"
       ],
-      "impact": "Turns a natural-language prompt into a runnable, multi-file React app with a live in-browser preview.",
+      "facts": [
+        {
+          "value": "8",
+          "label": "steps max per agent run"
+        },
+        {
+          "value": "2",
+          "label": "tools the agent can call"
+        },
+        {
+          "value": "5/min",
+          "label": "generation limit per user"
+        }
+      ],
+      "highlights": [
+        "Built a tool-calling agent with the Vercel AI SDK that rewrites project files through typed tools, explains each change, and stops after at most eight steps.",
+        "Streamed the agent's progress and file changes to the browser, with the result running in a live Sandpack preview.",
+        "Managed context by trimming long chats to the first message plus the most recent ones, and adding the current project files to the latest request.",
+        "Guarded generation with Clerk sign-in, per-user rate limits, prompt-injection detection and credit checks before any model call.",
+        "Saved projects, chat history and credits in PostgreSQL with Prisma, so work can be resumed later."
+      ],
+      "impact": "A plain-English prompt becomes a running, multi-file React app that can be refined in conversation.",
       "githubUrl": "https://github.com/vbv18/Forge",
       "liveUrl": "https://forge-vbv18.vercel.app/"
     },
     {
       "id": "banking-ledger",
+      "kind": "foundation",
       "title": "Core Banking Ledger Service",
       "tagline": "Double-entry ledger and transaction processing API",
       "duration": "Sep '26",
@@ -87,17 +136,16 @@
         "MongoDB",
         "Mongoose",
         "JWT",
-        "bcrypt",
         "Nodemailer"
       ],
-      "overview": "A REST API for money transfers built on double-entry bookkeeping: every transfer is a matched pair of immutable debit and credit ledger entries, and account balances are derived from the ledger rather than stored as editable counters.",
+      "overview": "A money-transfer API where every transfer is a matched pair of debit and credit entries, and balances are calculated from the ledger instead of stored as editable numbers.",
       "highlights": [
-        "Executed transfers inside MongoDB multi-document transactions so the transaction record, debit entry and credit entry commit together or roll back together.",
-        "Added client-supplied idempotency keys so retried requests do not create duplicate payments, and made the ledger append-only with Mongoose hooks that block update and delete operations.",
-        "Built JWT authentication with a MongoDB TTL token blacklist for logout, role-based access for system-level funding, and Nodemailer OAuth2 transaction emails.",
-        "Documented a self-audit of the codebase, including ownership checks, concurrency locking and input validation as planned hardening."
+        "Wrote each transfer in a MongoDB multi-document transaction, so its record, debit and credit are saved together.",
+        "Added idempotency keys so a retried request does not create a duplicate payment.",
+        "Made the ledger append-only with Mongoose hooks that block updates and deletes.",
+        "Built JWT authentication with server-side logout and role-based access for system funding."
       ],
-      "impact": "Keeps an auditable, append-only record of every transfer, with balances that can always be reconstructed from the ledger.",
+      "impact": "Every balance can be rebuilt and checked from the full history of transfers.",
       "githubUrl": "https://github.com/vbv18/Banking-System"
     }
   ],
@@ -105,29 +153,24 @@
     {
       "id": "ai",
       "eyebrow": "01",
-      "title": "AI / LLMs",
+      "title": "Agentic AI",
       "items": [
-        "AI SDK",
-        "LangChain",
         "LangGraph",
+        "LangChain",
+        "Vercel AI SDK",
+        "Multi-Agent Orchestration",
+        "Tool Calling",
         "RAG",
-        "Prompt Engineering"
-      ]
-    },
-    {
-      "id": "frontend",
-      "eyebrow": "02",
-      "title": "Frontend",
-      "items": [
-        "React.js",
-        "Next.js",
-        "Redux Toolkit",
-        "Tailwind CSS"
+        "Vector Search",
+        "Prompt Engineering",
+        "Gemini API",
+        "Groq API",
+        "OpenRouter"
       ]
     },
     {
       "id": "backend",
-      "eyebrow": "03",
+      "eyebrow": "02",
       "title": "Backend",
       "items": [
         "Node.js",
@@ -136,6 +179,17 @@
         "JWT Authentication",
         "ACID Transactions",
         "Idempotent APIs"
+      ]
+    },
+    {
+      "id": "frontend",
+      "eyebrow": "03",
+      "title": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Redux Toolkit",
+        "Tailwind CSS"
       ]
     },
     {
@@ -187,11 +241,11 @@
       "eyebrow": "07",
       "title": "Core CS",
       "items": [
-        "Data Structures & Algorithms",
+        "Data Structures",
         "Object-Oriented Programming",
-        "DBMS",
+        "Computer Networks",
         "Operating Systems",
-        "Computer Networks"
+        "DBMS"
       ]
     }
   ],
@@ -214,7 +268,7 @@
       "degree": "B.Tech, Electronics & Communication Engineering",
       "institute": "The LNM Institute of Information Technology, Jaipur",
       "score": "7.82 CGPA",
-      "period": "Aug 2023 – Present"
+      "period": "Aug 2023 – May 2027 (expected)"
     },
     {
       "id": "xii",
@@ -240,6 +294,13 @@
       "href": "https://drive.google.com/file/d/1BB2mX9qVjWf1L_sW1-XrMwnpeRre3BlD/view?usp=drive_link"
     },
     {
+      "id": "ai-fluency-4d",
+      "title": "AI Fluency",
+      "issuer": "Claude Academy",
+      "date": "Dec '26",
+      "href": "https://drive.google.com/file/d/1qX2AyTTxK1_lFaSkdwnVZrRxjwBE1_U5/view?usp=drive_link"
+    },
+    {
       "id": "tcs-ion",
       "title": "Career Edge - Young Professional, Certificate of Achievement",
       "issuer": "TCS iON",
@@ -257,7 +318,8 @@
   "achievements": [
     {
       "id": "senator",
-      "title": "Leadership: Elected Student Senator for the academic year 2026–27."
+      "title": "Elected Student Senator, 2026–27",
+      "detail": "Student leadership at LNMIIT"
     },
     {
       "id": "gate",
@@ -265,12 +327,12 @@
     },
     {
       "id": "odoo-hackathon",
-      "title": "Odoo Hackathon '26 Finalists"
+      "title": "Finalist, Odoo Hackathon '26"
     },
     {
       "id": "lnmiit-rank",
-      "title": "Top 15% of students at LNMIIT",
-      "detail": "By academic performance"
+      "title": "Top 15% of the ECE department at LNMIIT",
+      "detail": "By cumulative academic performance"
     },
     {
       "id": "elitmus",
@@ -290,23 +352,23 @@
   ],
   "aboutCards": [
     {
-      "id": "focus",
-      "title": "AI Engineering",
-      "description": "Building intelligent AI-powered applications by combining LLMs, backend engineering, and modern full-stack technologies.",
-      "icon": "Target"
+      "id": "orchestration",
+      "title": "Orchestration",
+      "description": "Routing each request to the right specialist agent with LangGraph, using simple rules where they are enough and a model where they are not.",
+      "icon": "Workflow"
     },
     {
-      "id": "backend",
-      "title": "Backend & Systems",
-      "description": "Developing scalable backend systems with type-safe APIs, authentication, session management, and relational and NoSQL databases.",
-      "icon": "Server"
+      "id": "tools",
+      "title": "Tools & Context",
+      "description": "Giving agents typed tools, web search and document retrieval, and choosing what goes into each prompt so long conversations stay on track.",
+      "icon": "Wrench"
     },
     {
-      "id": "problem-solving",
-      "title": "Problem Solving",
-      "description": "Strong CS fundamentals in DSA, OOP, DBMS, OS, and Computer Networks, with an engineering mindset for solving complex problems.",
-      "icon": "Puzzle"
+      "id": "reliability",
+      "title": "Guardrails & Reliability",
+      "description": "Planning for failure with step limits, backup model providers, rate limits, prompt-injection checks and credits that cannot be overspent.",
+      "icon": "ShieldCheck"
     }
   ],
-  "lastSyncedAt": "2026-12-20T12:33:21.460Z"
+  "lastSyncedAt": "2026-12-27T18:14:01.639Z"
 }

@@ -31,12 +31,17 @@ interface MessageItem {
   content: string;
   timestamp: string;
   isError?: boolean;
+  /** True for replies written by Gemini, not by a local command. */
+  fromModel?: boolean;
 }
 
 interface TerminalModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+// Even, so a question is never cut off from its answer.
+const MAX_HISTORY_MESSAGES = 6;
 
 const QUICK_PROMPTS = [
   "What are Vaibhav's top projects?",
@@ -69,17 +74,20 @@ Type a question below, click a quick prompt, or type \`help\` for terminal comma
 }
 
 /**
- * Decide which on-screen messages are sent to Gemini as conversation context.
- *
- * TODO(human): implement this. Right now it passes through every non-error
- * user/assistant message, which includes local command turns (e.g. the user
- * typing `help` or `projects` and the canned reply). Those add noise and cost.
- * Return only the messages that belong to the real AI conversation.
+ * Picks the recent turns sent to Gemini as context. Only questions the model
+ * answered count, so local commands and failed requests are left out.
  */
-function selectHistoryForModel(messages: MessageItem[]): MessageItem[] {
-  return messages.filter(
-    (m) => (m.role === "user" || m.role === "assistant") && !m.isError,
-  );
+function selectHistoryForModel(messages: MessageItem[]) {
+  return messages
+    .flatMap((reply, i) => {
+      const question = messages[i - 1];
+      if (!reply.fromModel || question?.role !== "user") return [];
+      return [
+        { role: "user" as const, content: question.content },
+        { role: "assistant" as const, content: reply.content },
+      ];
+    })
+    .slice(-MAX_HISTORY_MESSAGES);
 }
 
 export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
@@ -126,12 +134,22 @@ export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
 
   // Auto-scroll to bottom whenever messages or loading state changes
   useEffect(() => {
-    if (isOpen && scrollRef.current) {
-      scrollRef.current.scrollTo({
-        top: scrollRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
+    const box = scrollRef.current;
+    if (!isOpen || !box) return;
+
+    // Once a reply arrives, keep its question at the top so that long answers
+    // are read from the start. Otherwise follow the newest line.
+    const question =
+      !loading && messages.at(-1)?.role === "assistant"
+        ? [...box.querySelectorAll("[data-role='user']")].at(-1)
+        : undefined;
+    const top = question
+      ? box.scrollTop +
+        question.getBoundingClientRect().top -
+        box.getBoundingClientRect().top -
+        16
+      : box.scrollHeight;
+    box.scrollTo({ top, behavior: "smooth" });
   }, [messages, loading, isOpen]);
 
   // Clear / Reset terminal buffer & abort pending requests
@@ -154,7 +172,10 @@ export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
     setHistoryIndex(-1);
   }, []);
 
-  const addAssistantMessage = (content: string, isError = false) => {
+  const addAssistantMessage = (
+    content: string,
+    flags: Pick<MessageItem, "isError" | "fromModel"> = {},
+  ) => {
     setMessages((prev) => [
       ...prev,
       {
@@ -162,7 +183,7 @@ export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
         role: "assistant",
         content,
         timestamp: getTimestamp(),
-        isError,
+        ...flags,
       },
     ]);
   };
@@ -190,7 +211,7 @@ export function TerminalModal({ isOpen, onClose }: TerminalModalProps) {
 
     if (normalized === "about" || normalized === "bio") {
       addAssistantMessage(`### About Vaibhav Garg:
-**${profile.name}** — ${profile.role} (${profile.location})
+**${profile.name}** · ${profile.role} · ${profile.location}
 ${profile.about}
 
 **Status:** ${profile.status}`);
@@ -214,7 +235,7 @@ ${profile.about}
 
     if (normalized === "help") {
       addAssistantMessage(`### Available Terminal Commands & Navigation:
-- \`projects\` — Display featured AI & full-stack projects
+- \`projects\` — Display agentic AI and backend projects
 - \`skills\` — Overview of languages, frameworks, databases, and tools
 - \`experience\` — Details of Bharat Electronics Limited (BEL) internship
 - \`education\` — Academic records and degrees
@@ -296,6 +317,7 @@ ${profile.about}
 - **Email**: [${profile.email}](mailto:${profile.email})
 - **LinkedIn**: [${profile.linkedinLabel}](${profile.linkedin})
 - **GitHub**: [${profile.githubLabel}](${profile.github})
+- **X**: [${profile.xLabel}](${profile.x})
 - **Location**: ${profile.location}`);
       return true;
     }
@@ -335,33 +357,19 @@ ${profile.about}
     abortControllerRef.current = controller;
 
     try {
-      // Build conversation history payload (only successful turns, max 6, no error messages)
-      const validHistory = selectHistoryForModel(messages)
-        .slice(-6)
-        .map((m) => ({
-          role: m.role as "user" | "assistant",
-          content: m.content,
-        }));
-
-      // Ensure first item in history is a 'user' turn for Gemini API compliance
-      const sanitizedHistory =
-        validHistory.length > 0 && validHistory[0]?.role === "assistant"
-          ? validHistory.slice(1)
-          : validHistory;
-
       const res = await askTerminalAi(
         trimmed,
-        sanitizedHistory,
+        selectHistoryForModel(messages),
         controller.signal,
       );
-      addAssistantMessage(res.reply);
+      addAssistantMessage(res.reply, { fromModel: true });
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") return;
       const message =
         err instanceof TerminalApiError
           ? err.message
           : "An unexpected error occurred. Please try again.";
-      addAssistantMessage(`[ERROR]: ${message}`, true);
+      addAssistantMessage(`[ERROR]: ${message}`, { isError: true });
     } finally {
       // Only reset if no newer request (or a clear) has taken over.
       if (abortControllerRef.current === controller) {
@@ -517,7 +525,7 @@ ${profile.about}
               className="flex-1 overflow-y-auto p-4 sm:p-5 font-mono text-[13px] leading-relaxed space-y-4"
             >
               {messages.map((msg) => (
-                <div key={msg.id} className="space-y-1">
+                <div key={msg.id} data-role={msg.role} className="space-y-1">
                   {/* Message Meta / Speaker Line */}
                   <div className="flex items-center gap-2 text-[11px] text-muted">
                     {msg.role === "user" ? (

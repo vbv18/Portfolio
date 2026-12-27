@@ -3,6 +3,7 @@ import { lazy, Suspense, useState } from "react";
 import { Hero } from "@/components/sections/Hero";
 import { Footer } from "./components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { SiteBackground } from "@/components/layout/SiteBackground";
 import { Toaster } from "sonner";
 import { TerminalLauncher } from "@/components/terminal/TerminalLauncher";
 
@@ -45,19 +46,20 @@ export default function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
   return (
     <>
+      <SiteBackground />
       <ScrollProgress />
       <Header />
 
       <main>
         <Hero />
         <Suspense fallback={<SectionFallback />}>
+          <Projects />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
           <About />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Skills />
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
-          <Projects />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Experience />

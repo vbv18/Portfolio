@@ -47,11 +47,11 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="container-page py-24 md:py-32">
+    <section id="contact" className="container-page py-20 md:py-28">
       <SectionHeading
         eyebrow="Contact"
-        title="Let's build something."
-        description="Open to Software Engineering and AI Engineering roles — reach out directly or send a message."
+        title="Let's talk."
+        description="Hiring for a team that builds with AI agents? Email me or send a message here."
       />
 
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
