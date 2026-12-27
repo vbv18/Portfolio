@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from "express";
-import { GoogleGenAI } from "@google/genai";
+import Groq from "groq-sdk";
 import { env } from "../lib/env.js";
 import { terminalMessageSchema } from "../lib/validation.js";
 import { terminalRateLimiter } from "../middleware/rate-limiter.js";
@@ -7,18 +7,22 @@ import { getDynamicSystemPrompt } from "../lib/portfolio-context-adapter.js";
 
 export const terminalRouter = Router();
 
-// Lazy-initialized Gemini client
-let aiClient: GoogleGenAI | null = null;
+// Lazy-initialized Groq client
+let groqClient: Groq | null = null;
 
-function getAiClient(): GoogleGenAI | null {
-  if (!env.GEMINI_API_KEY) return null;
-  if (!aiClient) {
-    aiClient = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
-  }
-  return aiClient;
+function getGroqClient(): Groq | null {
+  if (!env.GROQ_API_KEY) return null;
+  groqClient ??= new Groq({
+    apiKey: env.GROQ_API_KEY,
+    // Answer before the browser gives up at 20s, so visitors see a real error.
+    // Retries are off because they could wait past that limit.
+    timeout: 15_000,
+    maxRetries: 0,
+  });
+  return groqClient;
 }
 
-// POST /api/terminal - Grounded Q&A via Gemini Interactions API
+// POST /api/terminal - Grounded Q&A via the Groq chat completions API
 terminalRouter.post(
   "/",
   terminalRateLimiter,
@@ -34,47 +38,37 @@ terminalRouter.post(
 
     const { message, history = [] } = parsed.data;
 
-    const ai = getAiClient();
-    if (!ai) {
+    const groq = getGroqClient();
+    if (!groq) {
       return res.status(503).json({
         message:
-          "The AI Terminal service is in demo mode. GEMINI_API_KEY is not configured in the server environment.",
+          "The AI Terminal service is in demo mode. GROQ_API_KEY is not configured in the server environment.",
       });
     }
 
     try {
-      // Build typed interaction steps for conversation history
-      const inputSteps = history.slice(-6).map((item) => ({
-        type:
-          item.role === "user"
-            ? ("user_input" as const)
-            : ("model_output" as const),
-        content: [{ type: "text" as const, text: item.content }],
-      }));
+      const model = env.GROQ_MODEL || "openai/gpt-oss-120b";
 
-      // Append current user message
-      inputSteps.push({
-        type: "user_input" as const,
-        content: [{ type: "text" as const, text: message }],
-      });
-
-      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-
-      // Invoke Gemini model via Interactions API with strict grounding
-      const interaction = await ai.interactions.create({
+      const completion = await groq.chat.completions.create({
         model,
-        system_instruction: getDynamicSystemPrompt(),
-        input: inputSteps,
-        store: false,
-        generation_config: {
-          // Includes thinking tokens, so leave room or long answers get cut off.
-          max_output_tokens: 3000,
-          thinking_level: "low",
-        },
+        messages: [
+          { role: "system", content: getDynamicSystemPrompt() },
+          ...history.slice(-6).map((item) => ({
+            role:
+              item.role === "user" ? ("user" as const) : ("assistant" as const),
+            content: item.content,
+          })),
+          { role: "user", content: message },
+        ],
+        // Leaves room for reasoning, while keeping prompt + history + reply
+        // under the free plan's 8K tokens-per-minute limit.
+        max_completion_tokens: 1500,
+        reasoning_effort: "low",
+        include_reasoning: false,
       });
 
       const replyText =
-        interaction.output_text?.trim() ||
+        completion.choices[0]?.message.content?.trim() ||
         "I was unable to generate a response. Please try rephrasing your question.";
 
       return res.status(200).json({
@@ -84,25 +78,22 @@ terminalRouter.post(
     } catch (error: unknown) {
       // Safe error logging without exposing secrets
       const errorMessage =
-        error instanceof Error ? error.message : "Unknown Gemini API error";
-      console.error("❌ Gemini Interactions API terminal error:", errorMessage);
+        error instanceof Error ? error.message : "Unknown Groq API error";
+      console.error("❌ Groq API terminal error:", errorMessage);
 
-      if (
-        errorMessage.includes("API_KEY_INVALID") ||
-        errorMessage.includes("API key not valid")
-      ) {
+      const status = error instanceof Groq.APIError ? error.status : undefined;
+
+      if (status === 401) {
         return res.status(502).json({
-          message: "AI service configuration error: Invalid GEMINI_API_KEY.",
+          message: "AI service configuration error: Invalid GROQ_API_KEY.",
         });
       }
 
-      if (
-        errorMessage.includes("RESOURCE_EXHAUSTED") ||
-        errorMessage.includes("Quota")
-      ) {
+      // Groq uses 413 when a single request exceeds the per-minute token limit.
+      if (status === 429 || status === 413) {
         return res.status(429).json({
           message:
-            "Gemini API rate limit exceeded. Please wait a moment before trying again.",
+            "The AI assistant is busy right now. Please wait a minute before trying again.",
         });
       }
 

@@ -4,8 +4,8 @@ import { z } from "zod";
 const envSchema = z.object({
   PORT: z.string().default("3010"),
   CLIENT_ORIGIN: z.string().default("http://localhost:5173"),
-  GEMINI_API_KEY: z.string().optional().default(""),
-  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
+  GROQ_API_KEY: z.string().optional().default(""),
+  GROQ_MODEL: z.string().default("openai/gpt-oss-120b"),
   SMTP_HOST: z.string().default("smtp.gmail.com"),
   SMTP_PORT: z.string().default("587"),
   SMTP_SECURE: z.string().default("false"),

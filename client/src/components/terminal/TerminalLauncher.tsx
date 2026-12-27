@@ -56,7 +56,7 @@ export function TerminalLauncher({ isOpen, onToggle }: TerminalLauncherProps) {
         {/* Subtle AI Sparkle Pill */}
         <span className="hidden xs:inline-flex items-center gap-1 rounded-full border border-border/80 bg-surface-2 px-2 py-0.5 font-mono text-[10px] text-muted">
           <Sparkles size={10} className="text-accent" />
-          <span>Gemini</span>
+          <span>Groq</span>
         </span>
       </motion.button>
     </div>

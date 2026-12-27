@@ -31,7 +31,7 @@ interface MessageItem {
   content: string;
   timestamp: string;
   isError?: boolean;
-  /** True for replies written by Gemini, not by a local command. */
+  /** True for replies written by the AI model, not by a local command. */
   fromModel?: boolean;
 }
 
@@ -66,7 +66,7 @@ function createInitialWelcome(): MessageItem {
     id: `welcome-${Date.now()}`,
     role: "system",
     content: `**Vaibhav Garg Portfolio AI Terminal [v1.0.0]**
-*Grounded in live portfolio data · Powered by Gemini*
+*Grounded in live portfolio data · Powered by Groq*
 
 Type a question below, click a quick prompt, or type \`help\` for terminal commands.`,
     timestamp: getTimestamp(),
@@ -74,7 +74,7 @@ Type a question below, click a quick prompt, or type \`help\` for terminal comma
 }
 
 /**
- * Picks the recent turns sent to Gemini as context. Only questions the model
+ * Picks the recent turns sent to the model as context. Only questions the model
  * answered count, so local commands and failed requests are left out.
  */
 function selectHistoryForModel(messages: MessageItem[]) {
@@ -351,7 +351,7 @@ ${profile.about}
       return;
     }
 
-    // Call Gemini API server endpoint
+    // Call the AI terminal endpoint
     setLoading(true);
     const controller = new AbortController();
     abortControllerRef.current = controller;

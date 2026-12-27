@@ -96,7 +96,7 @@ My latest and featured projects are available on my portfolio website:
 
 ## Running Locally
 
-**You need:** Node.js 22.18 or newer. The contact form also needs an SMTP account, and the AI terminal needs a [Gemini API key](https://aistudio.google.com/). The rest of the site works without them.
+**You need:** Node.js 22.18 or newer. The contact form also needs an SMTP account, and the AI terminal needs a [Groq API key](https://console.groq.com/keys). The rest of the site works without them.
 
 **1. Install**
 
@@ -110,7 +110,7 @@ npm --prefix client install
 
 **2. Add your settings**
 
-Copy `server/.env.example` to `server/.env`, and `client/.env.sample` to `client/.env`. Fill in `GEMINI_API_KEY` and the `SMTP_*` values in `server/.env`.
+Copy `server/.env.example` to `server/.env`, and `client/.env.sample` to `client/.env`. Fill in `GROQ_API_KEY` and the `SMTP_*` values in `server/.env`.
 
 **3. Start both parts, each in its own terminal**
 
