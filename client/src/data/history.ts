@@ -60,6 +60,13 @@ export const certifications: CertificationItem[] = [
     href: "https://drive.google.com/file/d/1qX2AyTTxK1_lFaSkdwnVZrRxjwBE1_U5/view?usp=drive_link",
   },
   {
+    id: "ai-fluency-4d",
+    title: "Understanding Incubation And Entrepreneurship",
+    issuer: "IIT Bombay (NPTEL Online Certification)",
+    date: "Oct '26",
+    href: "https://drive.google.com/file/d/1otatfyZSDyHQS9nv_bMovxAPyAkd2byC/view?usp=drive_link",
+  },
+  {
     id: "tcs-ion",
     title: "Career Edge - Young Professional, Certificate of Achievement",
     issuer: "TCS iON",
